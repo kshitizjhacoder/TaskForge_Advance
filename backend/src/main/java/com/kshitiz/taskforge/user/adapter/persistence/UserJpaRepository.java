@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import com.kshitiz.taskforge.user.domain.model.Role;
+import com.kshitiz.taskforge.common.security.Role;
 
 import java.util.List;
 import java.util.Optional;

@@ -3,7 +3,7 @@ package com.kshitiz.taskforge.user.adapter.persistence;
 import com.kshitiz.taskforge.common.adapter.persistence.PageRequests;
 import com.kshitiz.taskforge.common.domain.PageQuery;
 import com.kshitiz.taskforge.common.domain.PageResult;
-import com.kshitiz.taskforge.user.domain.model.Role;
+import com.kshitiz.taskforge.common.security.Role;
 import com.kshitiz.taskforge.user.domain.model.User;
 import com.kshitiz.taskforge.user.domain.model.UserSearchCriteria;
 import com.kshitiz.taskforge.user.domain.port.UserRepository;

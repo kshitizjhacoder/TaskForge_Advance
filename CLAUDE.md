@@ -63,7 +63,8 @@ ai/       AI task breakdown (Gemini), usage limits, guardrails
 - Auth: jjwt + custom `JwtAuthenticationFilter`; access token 15 min, **stateless** refresh
   token 7 days (reloads the user on refresh); public sign-up creates MEMBER; first admin from
   `ADMIN_EMAIL`/`ADMIN_PASSWORD`; Bucket4j rate limit on `/api/auth/**`.
-- The logged-in user is passed explicitly to services as `CurrentUser actor`.
+- The logged-in user is passed explicitly to services as `CurrentUser actor`. `Role` lives in
+  `common.security` next to `CurrentUser` (shared code must not depend on a feature).
 - Projects: owner + members (no per-project roles). Only MANAGER/ADMIN create projects.
   Every task belongs to a project. Non-members get 404. ADMIN sees everything.
   The project owner has manager-like powers over tasks in their project.
@@ -85,10 +86,19 @@ ai/       AI task breakdown (Gemini), usage limits, guardrails
 docker compose up -d              # MySQL 3306, MinIO 9000 (console 9001)
 cd backend
 mvn spring-boot:run               # dev profile: dev JWT secret, admin@taskforge.local / admin12345, fake AI
-mvn -Djava.version=17 clean test  # use "clean": VS Code can leave class files Java 17 can't read
+mvn -Djava.version=17 clean test    # unit + web slice + ArchUnit; use "clean": VS Code can leave class files Java 17 can't read
+mvn -Djava.version=17 clean verify  # + integration tests (Failsafe) + JaCoCo 80% gate
 ```
+(From PowerShell, quote the flag: `"-Djava.version=17"`, or use the Bash tool.)
+- Test layout (Phase 5): Surefire runs unit/slice/ArchUnit tests with the JaCoCo agent;
+  Failsafe runs `*IntegrationTest` in `verify` **without** the agent, so the gate
+  (domain + application line coverage ≥ 80%) counts unit tests only.
+- Every controller has a `<Name>ControllerWebTest` extending `support/WebSliceTestSupport`
+  (real security chain, ready-made users, `as(user, request)`, `problem(status)`);
+  canned DTOs in `support/TestResponses`. `SecurityRulesWebTest` keeps the cross-cutting
+  token rules. `ArchitectureTest` holds the layer rules; new code must keep it green.
 - Integration tests (`TaskForgeApiIntegrationTest`) need Docker; they are skipped without it.
-  **As of Phase 4 they have never run** because Docker Desktop wasn't working on the dev
+  **As of Phase 5 they have never run** because Docker Desktop wasn't working on the dev
   machine; running them is a pending task.
 - Swagger UI: http://localhost:8080/swagger-ui.html
 
@@ -97,7 +107,8 @@ mvn -Djava.version=17 clean test  # use "clean": VS Code can leave class files J
 - [x] Phase 2: JWT auth, roles, permissions
 - [x] Phase 3: projects, membership, S3 attachments
 - [x] Phase 4: subtasks, AI task breakdown (Gemini via Spring AI)
-- [ ] Phase 5: more tests (ArchUnit layer rules, JaCoCo coverage gate ≥ 80% domain/application)
+- [x] Phase 5: ArchUnit layer rules, JaCoCo gate ≥ 80% (unit tests, line coverage,
+      domain + application), one `@WebMvcTest` per controller, Failsafe for integration tests
 - [ ] Phase 6: React + TypeScript + Vite frontend (Tailwind, TanStack Query, Kanban board)
 - [ ] Phase 7: Dockerfiles, full docker-compose, GitHub Actions CI, deploy (Railway + Vercel),
       `.gitattributes` for line endings

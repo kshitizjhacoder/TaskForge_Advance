@@ -5,7 +5,7 @@ import com.kshitiz.taskforge.common.security.CurrentUser;
 import com.kshitiz.taskforge.task.domain.model.Task;
 import com.kshitiz.taskforge.task.domain.model.TaskAttachment;
 import com.kshitiz.taskforge.task.domain.model.TaskComment;
-import com.kshitiz.taskforge.user.domain.model.Role;
+import com.kshitiz.taskforge.common.security.Role;
 import org.junit.jupiter.api.Test;
 
 import java.util.UUID;

@@ -1,7 +1,5 @@
 package com.kshitiz.taskforge.common.security;
 
-import com.kshitiz.taskforge.user.domain.model.Role;
-
 import java.util.Objects;
 import java.util.UUID;
 

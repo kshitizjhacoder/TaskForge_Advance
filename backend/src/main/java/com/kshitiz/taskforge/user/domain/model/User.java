@@ -1,6 +1,7 @@
 package com.kshitiz.taskforge.user.domain.model;
 
 import com.kshitiz.taskforge.common.exception.BusinessRuleViolationException;
+import com.kshitiz.taskforge.common.security.Role;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

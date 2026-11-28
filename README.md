@@ -6,7 +6,7 @@ with a live demo, screenshots and architecture diagram comes with v1.0.
 ## Tech stack (so far)
 Java 21 · Spring Boot 3.5 · Spring Security + JWT (jjwt) · Spring Data JPA · MySQL 8 · Flyway ·
 S3-compatible storage (AWS SDK v2, MinIO) · Spring AI + Google Gemini · MapStruct · Lombok · Bucket4j · springdoc OpenAPI ·
-JUnit 5 · Mockito · Testcontainers
+JUnit 5 · Mockito · Testcontainers · ArchUnit · JaCoCo
 
 ## Architecture
 Feature-first packages, each split into hexagonal layers:
@@ -88,5 +88,14 @@ It also uses the **fake** AI provider. To try real Gemini, set `AI_PROVIDER=goog
 ## Tests
 ```bash
 cd backend
-mvn test   # integration tests need Docker running (Testcontainers MySQL + MinIO)
+mvn test     # unit + web-slice + architecture tests (no Docker needed, ~30 s)
+mvn verify   # also integration tests (need Docker) and the 80% coverage gate
 ```
+
+| Kind | Tool | What it checks |
+|---|---|---|
+| Unit | JUnit 5, Mockito, AssertJ | domain rules and every service (use case) with mocked ports |
+| Web slice | `@WebMvcTest` + real security chain | one test class per controller: status codes, `Location` headers, validation errors, RFC 7807 bodies, 401/403 |
+| Architecture | ArchUnit | domain is framework-free; dependencies point inwards (adapter → application → domain); `common` depends on no feature; no cycles between features |
+| Integration | Testcontainers (MySQL + MinIO) | full flows against a real database and object storage; run by Failsafe in `mvn verify` |
+| Coverage | JaCoCo | `mvn verify` fails if domain + application line coverage (unit tests only) drops below 80% (currently ~94%); report in `backend/target/site/jacoco/index.html` |

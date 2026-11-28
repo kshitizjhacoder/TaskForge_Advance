@@ -1,7 +1,7 @@
 package com.kshitiz.taskforge.user.adapter.persistence;
 
 import com.kshitiz.taskforge.common.adapter.persistence.Specs;
-import com.kshitiz.taskforge.user.domain.model.Role;
+import com.kshitiz.taskforge.common.security.Role;
 import org.springframework.data.jpa.domain.Specification;
 
 /**

@@ -9,7 +9,7 @@ import com.kshitiz.taskforge.user.application.dto.AssignManagerCommand;
 import com.kshitiz.taskforge.user.application.dto.ChangeRoleCommand;
 import com.kshitiz.taskforge.user.application.dto.CreateUserCommand;
 import com.kshitiz.taskforge.user.application.dto.UserResponse;
-import com.kshitiz.taskforge.user.domain.model.Role;
+import com.kshitiz.taskforge.common.security.Role;
 import com.kshitiz.taskforge.user.domain.model.UserSearchCriteria;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;

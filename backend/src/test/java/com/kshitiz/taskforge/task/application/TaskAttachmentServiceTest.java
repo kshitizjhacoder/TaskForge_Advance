@@ -1,15 +1,17 @@
 package com.kshitiz.taskforge.task.application;
 
+import com.kshitiz.taskforge.common.exception.ForbiddenOperationException;
 import com.kshitiz.taskforge.common.exception.InvalidRequestException;
 import com.kshitiz.taskforge.common.security.CurrentUser;
 import com.kshitiz.taskforge.common.storage.FileStorage;
 import com.kshitiz.taskforge.project.domain.model.Project;
+import com.kshitiz.taskforge.task.application.dto.AttachmentDownload;
 import com.kshitiz.taskforge.task.application.dto.AttachmentResponse;
 import com.kshitiz.taskforge.task.application.dto.UploadedFile;
 import com.kshitiz.taskforge.task.domain.model.Task;
 import com.kshitiz.taskforge.task.domain.model.TaskAttachment;
 import com.kshitiz.taskforge.task.domain.port.TaskAttachmentRepository;
-import com.kshitiz.taskforge.user.domain.model.Role;
+import com.kshitiz.taskforge.common.security.Role;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -118,6 +120,45 @@ class TaskAttachmentServiceTest {
                 .isInstanceOf(IllegalStateException.class);
         verify(fileStorage).store(anyString(), any(), anyLong(), anyString());
         verify(fileStorage).delete(anyString());
+    }
+
+    @Test
+    void listsAttachmentsOfAVisibleTask() {
+        taskIsVisible();
+        TaskAttachment attachment = TaskAttachment.upload(task.getId(), "a.txt", "text/plain", 5, actor.id());
+        when(attachmentRepository.findByTaskId(task.getId())).thenReturn(List.of(attachment));
+
+        assertThat(service.listAttachments(task.getId(), actor))
+                .extracting(AttachmentResponse::fileName).containsExactly("a.txt");
+    }
+
+    @Test
+    void downloadOpensTheStoredFile() {
+        TaskAttachment attachment = TaskAttachment.upload(task.getId(), "a.txt", "text/plain", 5, actor.id());
+        when(attachmentRepository.findById(attachment.getId())).thenReturn(Optional.of(attachment));
+        taskIsVisible();
+        ByteArrayInputStream bytes = new ByteArrayInputStream(new byte[5]);
+        when(fileStorage.open(attachment.getStorageKey())).thenReturn(bytes);
+
+        AttachmentDownload download = service.download(attachment.getId(), actor);
+
+        assertThat(download.fileName()).isEqualTo("a.txt");
+        assertThat(download.sizeBytes()).isEqualTo(5);
+        assertThat(download.content()).isSameAs(bytes);
+    }
+
+    @Test
+    void othersCannotDeleteSomeoneElsesFile() {
+        CurrentUser uploader = new CurrentUser(UUID.randomUUID(), "up@test.dev", Role.MEMBER);
+        TaskAttachment attachment = TaskAttachment.upload(task.getId(), "a.txt", "text/plain", 5, uploader.id());
+        CurrentUser otherMember = new CurrentUser(UUID.randomUUID(), "other@test.dev", Role.MEMBER);
+        when(attachmentRepository.findById(attachment.getId())).thenReturn(Optional.of(attachment));
+        when(taskService.loadAccessibleTask(task.getId(), otherMember))
+                .thenReturn(new AccessibleTask(task, Project.create("TF", "P", null, UUID.randomUUID())));
+
+        assertThatThrownBy(() -> service.deleteAttachment(attachment.getId(), otherMember))
+                .isInstanceOf(ForbiddenOperationException.class);
+        verify(attachmentRepository, never()).deleteById(any());
     }
 
     @Test

@@ -4,7 +4,7 @@ import com.kshitiz.taskforge.auth.config.SecurityProperties;
 import com.kshitiz.taskforge.common.exception.DuplicateResourceException;
 import com.kshitiz.taskforge.user.application.UserService;
 import com.kshitiz.taskforge.user.application.dto.CreateUserCommand;
-import com.kshitiz.taskforge.user.domain.model.Role;
+import com.kshitiz.taskforge.common.security.Role;
 import com.kshitiz.taskforge.user.domain.port.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

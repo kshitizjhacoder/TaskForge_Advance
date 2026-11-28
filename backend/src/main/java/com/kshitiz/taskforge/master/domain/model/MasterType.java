@@ -2,7 +2,7 @@ package com.kshitiz.taskforge.master.domain.model;
 
 import com.kshitiz.taskforge.task.domain.model.Priority;
 import com.kshitiz.taskforge.task.domain.model.TaskStatus;
-import com.kshitiz.taskforge.user.domain.model.Role;
+import com.kshitiz.taskforge.common.security.Role;
 
 import java.util.Arrays;
 import java.util.Optional;
