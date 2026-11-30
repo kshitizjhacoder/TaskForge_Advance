@@ -7,7 +7,7 @@ import com.kshitiz.taskforge.auth.domain.model.IssuedTokens;
 import com.kshitiz.taskforge.auth.domain.port.TokenProvider;
 import com.kshitiz.taskforge.common.exception.AuthenticationFailedException;
 import com.kshitiz.taskforge.user.application.UserService;
-import com.kshitiz.taskforge.user.domain.model.Role;
+import com.kshitiz.taskforge.common.security.Role;
 import com.kshitiz.taskforge.user.domain.model.User;
 import com.kshitiz.taskforge.user.domain.port.UserRepository;
 import org.junit.jupiter.api.BeforeEach;

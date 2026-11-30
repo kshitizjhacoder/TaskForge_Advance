@@ -14,7 +14,7 @@ import com.kshitiz.taskforge.task.application.TaskService;
 import com.kshitiz.taskforge.task.application.dto.TaskResponse;
 import com.kshitiz.taskforge.task.domain.model.Priority;
 import com.kshitiz.taskforge.task.domain.model.TaskStatus;
-import com.kshitiz.taskforge.user.domain.model.Role;
+import com.kshitiz.taskforge.common.security.Role;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

@@ -1,7 +1,7 @@
 package com.kshitiz.taskforge.user.adapter.persistence;
 
 import com.kshitiz.taskforge.common.adapter.persistence.BaseJpaEntity;
-import com.kshitiz.taskforge.user.domain.model.Role;
+import com.kshitiz.taskforge.common.security.Role;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

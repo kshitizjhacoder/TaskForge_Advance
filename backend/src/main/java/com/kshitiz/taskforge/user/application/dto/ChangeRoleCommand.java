@@ -1,6 +1,6 @@
 package com.kshitiz.taskforge.user.application.dto;
 
-import com.kshitiz.taskforge.user.domain.model.Role;
+import com.kshitiz.taskforge.common.security.Role;
 import jakarta.validation.constraints.NotNull;
 
 /**

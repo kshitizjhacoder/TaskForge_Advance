@@ -9,7 +9,7 @@ import com.kshitiz.taskforge.user.application.dto.AssignManagerCommand;
 import com.kshitiz.taskforge.user.application.dto.ChangeRoleCommand;
 import com.kshitiz.taskforge.user.application.dto.CreateUserCommand;
 import com.kshitiz.taskforge.user.application.dto.UserResponse;
-import com.kshitiz.taskforge.user.domain.model.Role;
+import com.kshitiz.taskforge.common.security.Role;
 import com.kshitiz.taskforge.user.domain.model.User;
 import com.kshitiz.taskforge.user.domain.model.UserSearchCriteria;
 import com.kshitiz.taskforge.user.domain.port.UserRepository;

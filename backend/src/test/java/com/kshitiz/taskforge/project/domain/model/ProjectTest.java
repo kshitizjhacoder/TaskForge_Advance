@@ -5,7 +5,7 @@ import com.kshitiz.taskforge.common.exception.ForbiddenOperationException;
 import com.kshitiz.taskforge.common.exception.ResourceNotFoundException;
 import com.kshitiz.taskforge.common.security.CurrentUser;
 import com.kshitiz.taskforge.project.domain.policy.ProjectAccessPolicy;
-import com.kshitiz.taskforge.user.domain.model.Role;
+import com.kshitiz.taskforge.common.security.Role;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;

@@ -4,7 +4,7 @@ import com.kshitiz.taskforge.auth.config.SecurityProperties;
 import com.kshitiz.taskforge.auth.domain.model.IssuedTokens;
 import com.kshitiz.taskforge.common.exception.AuthenticationFailedException;
 import com.kshitiz.taskforge.common.security.CurrentUser;
-import com.kshitiz.taskforge.user.domain.model.Role;
+import com.kshitiz.taskforge.common.security.Role;
 import org.junit.jupiter.api.Test;
 
 import java.time.Clock;
