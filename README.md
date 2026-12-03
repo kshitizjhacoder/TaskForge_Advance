@@ -3,6 +3,8 @@
 Project and task management API with AI-assisted planning. Work in progress; a full README
 with a live demo, screenshots and architecture diagram comes with v1.0.
 
+**Status:** backend complete through Phase 5; React frontend (Phase 6) in progress.
+
 ## Tech stack (so far)
 Java 21 · Spring Boot 3.5 · Spring Security + JWT (jjwt) · Spring Data JPA · MySQL 8 · Flyway ·
 S3-compatible storage (AWS SDK v2, MinIO) · Spring AI + Google Gemini · MapStruct · Lombok · Bucket4j · springdoc OpenAPI ·
