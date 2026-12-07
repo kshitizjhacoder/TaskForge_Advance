@@ -6,6 +6,13 @@ logging:
 
 # Database started by docker-compose.yml (local-only credentials)
 spring:
+  # Read local secrets (e.g. GEMINI_API_KEY) from the git-ignored .env file in the repo root.
+  # "../.env" when started from backend/ (mvn), ".env" when started from the repo root (IDE).
+  # Real environment variables still win over values in the file.
+  config:
+    import:
+      - optional:file:../.env[.properties]
+      - optional:file:.env[.properties]
   datasource:
     username: ${DB_USERNAME:taskforge}
     password: ${DB_PASSWORD:taskforge}

@@ -82,7 +82,9 @@ mvn spring-boot:run         # "dev" profile is the default
 The `dev` profile already points at the Docker services and supplies a development JWT secret
 and an admin account `admin@taskforge.local` / `admin12345`. Never use these outside your machine.
 It also uses the **fake** AI provider. To try real Gemini, set `AI_PROVIDER=google-genai` and
-`GEMINI_API_KEY` (create the key in Google AI Studio without billing).
+`GEMINI_API_KEY` (create the key in Google AI Studio without billing). In the `dev` profile you
+can put these in a git-ignored `.env` file in the repo root; it is loaded automatically
+(real environment variables take precedence).
 
 - Swagger UI: http://localhost:8080/swagger-ui.html (log in, then click **Authorize** and paste the access token)
 - Health: http://localhost:8080/actuator/health
